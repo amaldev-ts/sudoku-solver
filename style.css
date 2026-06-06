@@ -1,0 +1,175 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+    padding: 30px;
+}
+
+h1 {
+    color: #e94560;
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+}
+
+.subtitle {
+    color: #a8b2d8;
+    margin-bottom: 25px;
+    font-size: 1rem;
+}
+
+/* ── Sudoku Grid ── */
+.sudoku-board {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 2px;
+    background: #0f3460;
+    border: 4px solid #e94560;
+    border-radius: 10px;
+    padding: 4px;
+    width: fit-content;
+    margin: 0 auto 25px auto;
+}
+
+.cell {
+    width: 55px;
+    height: 55px;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border: 1px solid #1a4a7a;
+    background: #16213e;
+    color: #e2e8f0;
+    outline: none;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.1s;
+    caret-color: #e94560;
+}
+
+.cell:focus {
+    background: #1e3a5f;
+    border-color: #e94560;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(233, 69, 96, 0.4);
+}
+
+/* Thick borders for 3x3 boxes */
+.cell[data-col="3"],
+.cell[data-col="6"] {
+    border-left: 3px solid #e94560;
+}
+
+.cell[data-row="3"],
+.cell[data-row="6"] {
+    border-top: 3px solid #e94560;
+}
+
+/* Solved cells styling */
+.cell.solved {
+    color: #4ade80;
+    animation: popIn 0.3s ease;
+}
+
+/* User input cells */
+.cell.user-input {
+    color: #60a5fa;
+}
+
+@keyframes popIn {
+    0%   { transform: scale(0.8); opacity: 0.5; }
+    60%  { transform: scale(1.1); }
+    100% { transform: scale(1);   opacity: 1; }
+}
+
+/* ── Buttons ── */
+.buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.solve-btn {
+    background: linear-gradient(135deg, #e94560, #c73652);
+    color: white;
+}
+
+.clear-btn {
+    background: linear-gradient(135deg, #4a5568, #2d3748);
+    color: white;
+}
+
+.example-btn {
+    background: linear-gradient(135deg, #0f3460, #1a4a7a);
+    color: white;
+    border: 2px solid #e94560;
+}
+
+/* ── Message Box ── */
+.message {
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 12px 20px;
+    border-radius: 8px;
+    min-height: 20px;
+    transition: all 0.3s;
+}
+
+.message.success {
+    background: rgba(74, 222, 128, 0.15);
+    color: #4ade80;
+    border: 1px solid #4ade80;
+}
+
+.message.error {
+    background: rgba(233, 69, 96, 0.15);
+    color: #e94560;
+    border: 1px solid #e94560;
+}
+
+/* ── Responsive ── */
+@media (max-width: 550px) {
+    .cell {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
